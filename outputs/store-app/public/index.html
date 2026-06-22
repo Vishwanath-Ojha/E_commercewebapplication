@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commerce Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#catalog" aria-label="Commerce Desk home">
+        <span class="brand-mark">CD</span>
+        <span>Commerce Desk</span>
+      </a>
+      <nav class="nav">
+        <a href="#catalog">Catalog</a>
+        <a href="#orders">Orders</a>
+        <a href="#admin" data-admin-only>Admin</a>
+      </nav>
+      <div class="session">
+        <span id="currentUser" class="current-user">Guest</span>
+        <button id="logoutBtn" class="ghost hidden">Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Product catalog, checkout, admin controls</p>
+          <h1>Run a clean little online store from one screen.</h1>
+          <p class="hero-copy">
+            Browse products, manage a cart, place orders, and update order tracking with role-based access.
+          </p>
+        </div>
+        <div class="auth-panel" id="authPanel">
+          <div class="tabs">
+            <button class="tab active" data-auth-tab="login">Login</button>
+            <button class="tab" data-auth-tab="register">Register</button>
+          </div>
+          <form id="loginForm" class="stack">
+            <label>Email <input name="email" type="email" value="admin@store.test" required /></label>
+            <label>Password <input name="password" type="password" value="admin123" required /></label>
+            <button type="submit">Log in</button>
+            <p class="hint">Demo admin: admin@store.test / admin123</p>
+            <p class="hint">Demo user: user@store.test / user123</p>
+          </form>
+          <form id="registerForm" class="stack hidden">
+            <label>Name <input name="name" required /></label>
+            <label>Email <input name="email" type="email" required /></label>
+            <label>Password <input name="password" type="password" minlength="4" required /></label>
+            <button type="submit">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="catalog" class="content-grid">
+        <div class="catalog-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Catalog</p>
+              <h2>Products</h2>
+            </div>
+            <div class="filters">
+              <input id="searchInput" type="search" placeholder="Search products" />
+              <select id="categoryFilter">
+                <option value="">All categories</option>
+              </select>
+            </div>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Cart</p>
+              <h2>Checkout</h2>
+            </div>
+            <button id="clearCartBtn" class="ghost">Clear</button>
+          </div>
+          <div id="cartItems" class="cart-items empty">Your cart is empty.</div>
+          <form id="checkoutForm" class="stack">
+            <label>Ship to <input name="name" placeholder="Customer name" required /></label>
+            <label>Address <textarea name="address" rows="3" placeholder="Shipping address" required></textarea></label>
+            <div class="total-row">
+              <span>Total</span>
+              <strong id="cartTotal">$0.00</strong>
+            </div>
+            <button type="submit">Place order</button>
+          </form>
+        </aside>
+      </section>
+
+      <section id="orders" class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tracking</p>
+            <h2>Orders</h2>
+          </div>
+          <button id="refreshOrdersBtn" class="ghost">Refresh</button>
+        </div>
+        <div id="ordersList" class="orders-list empty">Log in to view orders.</div>
+      </section>
+
+      <section id="admin" class="panel admin-panel" data-admin-only>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h2>Product Management</h2>
+          </div>
+        </div>
+        <form id="productForm" class="product-form">
+          <input type="hidden" name="id" />
+          <label>Name <input name="name" required /></label>
+          <label>Category <input name="category" required /></label>
+          <label>Price <input name="price" type="number" min="0" step="0.01" required /></label>
+          <label>Stock <input name="stock" type="number" min="0" step="1" required /></label>
+          <label class="wide">Image URL <input name="image" /></label>
+          <label class="wide">Description <textarea name="description" rows="3"></textarea></label>
+          <div class="form-actions wide">
+            <button type="submit">Save product</button>
+            <button type="button" id="resetProductFormBtn" class="ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

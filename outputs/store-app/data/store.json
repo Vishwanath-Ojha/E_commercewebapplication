@@ -1,0 +1,57 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "name": "Admin",
+      "email": "admin@store.test",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "usr_customer",
+      "name": "Demo Customer",
+      "email": "user@store.test",
+      "password": "user123",
+      "role": "user"
+    }
+  ],
+  "products": [
+    {
+      "id": "prd_headphones",
+      "name": "Aurora Wireless Headphones",
+      "category": "Audio",
+      "price": 129.99,
+      "stock": 18,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+      "description": "Comfortable over-ear headphones with warm sound and 30-hour battery life."
+    },
+    {
+      "id": "prd_keyboard",
+      "name": "Meadow Mechanical Keyboard",
+      "category": "Workspace",
+      "price": 89.5,
+      "stock": 32,
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
+      "description": "Compact mechanical keyboard with tactile switches and soft white backlight."
+    },
+    {
+      "id": "prd_bag",
+      "name": "Trail Laptop Daypack",
+      "category": "Travel",
+      "price": 74,
+      "stock": 11,
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
+      "description": "Water-resistant everyday backpack with padded laptop storage."
+    },
+    {
+      "id": "prd_watch",
+      "name": "Pulse Fitness Watch",
+      "category": "Wearables",
+      "price": 149,
+      "stock": 24,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+      "description": "Lightweight fitness watch with heart-rate tracking and sleep insights."
+    }
+  ],
+  "orders": []
+}
